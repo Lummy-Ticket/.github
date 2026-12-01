@@ -33,7 +33,7 @@ Sign in with email. Shows in Indonesia need no wallet; shows abroad are paid in 
 </div>
 
 > **NEAR HACKATHON, November 2026.** Built on NEAR and live at [lummy.id/near](https://lummy.id/near):
-> **pay from any chain** through NEAR Intents into the escrow on Arbitrum One, **a ticket check you can verify**, read in NEAR AI's TEE with a signed receipt, and a small contract on NEAR mainnet ([`lummy-receipts.near`](https://nearblocks.io/address/lummy-receipts.near)) that checks each receipt's signature again.
+> **pay from any chain** through NEAR Intents into the escrow on Arbitrum One, **a ticket check you can verify**, read in NEAR AI's TEE with a signed receipt, and, during the hackathon, a small contract on NEAR mainnet that checked each receipt's signature again (closed on 2 December 2026).
 > A real payment, from a wallet on Base to the escrow, took 37 seconds: [every order in that escrow](https://lummy.id/proof).
 > Real payments are the team's own for now, in unaudited contracts capped at 25 USDC an order. No users or revenue yet.
 > [Code, and how to check every claim](https://github.com/Lummy-Ticket/lummy) · [Notes for coding agents](https://github.com/Lummy-Ticket/lummy/blob/main/AGENTS.md)
@@ -86,7 +86,7 @@ Crypto may not be used as payment in Indonesia, so for shows there, buyers pay r
 
 In the escrow, once the window after a show closes without a dispute, anyone can release the seller's payout, even with our backend down. The contract takes no fee and has no way to sweep funds: money only goes to the listing's buyer or seller.
 
-**Since November 2026, on mainnet.** The same escrow runs on Arbitrum One ([`0x68d5…3cb3`](https://arbiscan.io/address/0x68d535494bf33a6F483A945683Ab629D036d3cb3#code)), with `LummyIntentFactory` ([`0x3dFc…b75C`](https://arbiscan.io/address/0x3dFc2bFFBfC17F1e5F741E0dCD04e8F24dd6b75C#code)) making one receiver per order for payments that arrive through NEAR Intents. On NEAR mainnet, [`lummy-receipts.near`](https://nearblocks.io/address/lummy-receipts.near) re-checks the signature on each ticket read in NEAR AI's TEE and holds no money. Only the team's accounts pay real money for now; everyone else uses the Sepolia contracts above.
+**Since November 2026, on mainnet.** The same escrow runs on Arbitrum One ([`0x68d5…3cb3`](https://arbiscan.io/address/0x68d535494bf33a6F483A945683Ab629D036d3cb3#code)), with `LummyIntentFactory` ([`0x3dFc…b75C`](https://arbiscan.io/address/0x3dFc2bFFBfC17F1e5F741E0dCD04e8F24dd6b75C#code)) making one receiver per order for payments that arrive through NEAR Intents. From 13 November to 2 December 2026, a small contract on NEAR mainnet re-checked the signature on each ticket read in NEAR AI's TEE; it held no money and was closed after the hackathon. Only the team's accounts pay real money for now; everyone else uses the Sepolia contracts above.
 
 ## Every step on chain, in plain words
 
@@ -131,7 +131,7 @@ The contracts run on Arbitrum, an Ethereum L2, so they settle to Ethereum, and t
 | Layer | What we build with |
 |---|---|
 | **App** | Next.js and TypeScript on Vercel. Supabase for Postgres, auth, storage, and row-level security |
-| **Chain** | Solidity and Foundry on Arbitrum. Circle USDC through ERC-3009 and EIP-712 signatures, gas paid by the platform. NEAR Intents (the 1Click API) for payments from other chains, and a receipt registry in Rust on NEAR mainnet |
+| **Chain** | Solidity and Foundry on Arbitrum. Circle USDC through ERC-3009 and EIP-712 signatures, gas paid by the platform. NEAR Intents (the 1Click API) for payments from other chains, and a receipt registry in Rust on NEAR mainnet (13 Nov to 2 Dec 2026) |
 | **Ticket checks** | Barcode decoding with keyed-hash dedup, PDF structure forensics, and a model reading the printed details: Claude, or one inside NEAR AI's TEE with a signed receipt |
 | **Money** | QRIS through Xendit, which holds the funds; the chain keeps the record |
 | **Identity** | Planned: e-KYC, e-signature, and e-stamp through a licensed Indonesian provider (PSrE), so raw ID images never sit with us |
